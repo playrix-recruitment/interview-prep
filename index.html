@@ -51,6 +51,7 @@ h1, h2 {
   overflow-wrap: break-word;
 }
 h1 { margin: 0; }
+.notice { margin: 0; max-width: 34rem; padding: 16px 20px; background: #E6FBE5; border: 2px solid var(--green); border-radius: 12px; font-weight: 700; font-size: 1.0625rem; line-height: 1.5; text-wrap: pretty; }
 .intro { margin: 0; color: var(--muted); font-size: 1.125rem; line-height: 1.5; max-width: 34rem; text-wrap: balance; }
 
 .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 36px 0 12px; }
@@ -86,8 +87,8 @@ h2 { margin: 44px 0 16px; }
 .panel a:hover { background: var(--tint); }
 
 .setup {
-  background: var(--tint);
-  border: 1px solid rgba(40, 210, 35, 0.4);
+  background: #E6FBE5;
+  border: 2px solid var(--green);
   border-radius: 12px;
   padding: clamp(16px, 4vw, 24px);
   display: grid;
@@ -128,23 +129,27 @@ h2 { margin: 44px 0 16px; }
 </style>
 </head>
 <body>
-<div class="bar"><img class="logo" src="logo.png" alt="Playrix"></div>
+<div class="bar"><img class="logo" src="data:image/png;base64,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" alt="Playrix"></div>
 
 <main class="wrap">
   <header class="top">
     <h1>Как подготовиться к интервью</h1>
+    <p class="notice">Пожалуйста, заранее настрой всё окружение и LLM перед интервью, чтобы собеседование прошло комфортно. Если есть проблемы с подключением окружения или ключа LLM — напиши рекрутеру.</p>
     <p class="intro">Техническое интервью длится 1,5 часа. Подготовка зависит от направления: открой свою вкладку.</p>
   </header>
 
   <div class="tabs" role="tablist" aria-label="Направление">
-    <button class="tab" role="tab" id="tab-game" data-track="game" aria-selected="true" aria-controls="panel-game" type="button">Game Engineer</button>
-    <button class="tab" role="tab" id="tab-cross-product" data-track="cross-product" aria-selected="false" aria-controls="panel-cross-product" tabindex="-1" type="button">AI Engineer (Cross-product)</button>
+    <button class="tab" role="tab" id="tab-game" data-track="game" aria-selected="true" aria-controls="panel-game" type="button">AI Engineer (Game)</button>
     <button class="tab" role="tab" id="tab-platform" data-track="platform" aria-selected="false" aria-controls="panel-platform" tabindex="-1" type="button">AI Engineer (Platform)</button>
   </div>
 
   <section class="panel" role="tabpanel" id="panel-game" data-track="game" aria-labelledby="tab-game">
-    <p class="tagline">Создаёшь игровые фичи с AI, от идеи до миллионов игроков</p>
-    <p class="lead">Работаешь в игровой команде и делаешь фичи и ивенты в рамках AI SDLC: AI помогает с исследованием, дизайном, кодом, тестами и ревью, а ты управляешь процессом, принимаешь инженерные решения и отвечаешь за результат.</p>
+    <p class="tagline">Создаешь игровые фичи и строишь AI-пайплайны для всех инженеров компании</p>
+    <p class="lead" style="color:#000;font-style:italic">Как AI Engineer в продуктовой команде, ты решаешь две ключевые задачи:</p>
+    <ul class="list">
+      <li>Создаешь игровые фичи с помощью AI — от идеи до миллионов игроков. AI помогает с исследованием, дизайном, кодом, тестированием и ревью, а ты управляешь процессом, принимаешь инженерные решения и отвечаешь за результат.</li>
+      <li>Создаешь AI-агентов и скиллы, которыми каждый день пользуются инженеры всех продуктов Playrix. Ты проектируешь поведение агентов, настраиваешь контекст и инструменты и проверяешь, помогают ли они разрабатывать наши игры быстрее и качественнее.</li>
+    </ul>
 
     <h2>Что нужно сделать до интервью</h2>
     <p>Чтобы на встрече мы не тратили время на настройку, пожалуйста, подготовь рабочее окружение к дате интервью:</p>
@@ -171,44 +176,6 @@ h2 { margin: 44px 0 16px; }
       <p>Настройка Claude в файле <span class="mono">~/.claude/settings.json</span> выглядит так:</p>
       <div class="code">
         <div class="code-head"><span class="mono">~/.claude/settings.json</span><button class="copy" id="copy-game" type="button">Скопировать</button></div>
-        <pre><code>{
-  "env": {
-    "ANTHROPIC_BASE_URL": "https://litellm.playrix.com",
-    "ANTHROPIC_AUTH_TOKEN": "sk-ваш ключ",
-    "CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY": "1",
-    "API_FORCE_IDLE_TIMEOUT": "0"
-  }
-}</code></pre>
-      </div>
-      <p>Вместо <span class="mono">sk-ваш ключ</span> подставь ключ, который пришлёт рекрутер.</p>
-    </div>
-  </section>
-
-  <section class="panel" role="tabpanel" id="panel-cross-product" data-track="cross-product" aria-labelledby="tab-cross-product" hidden>
-    <p class="tagline">Строишь AI-системы для разработки игр</p>
-    <p class="lead">Создаёшь AI-агентов и скиллы, которыми игровые команды пользуются каждый день: проектируешь поведение агентов, работаешь с контекстом и инструментами и измеряешь, действительно ли агент ускоряет разработку и улучшает её качество.</p>
-
-    <h2>О чём поговорим</h2>
-    <ul class="list">
-      <li>Инженерные основы разработки</li>
-      <li>Контекст и промпт-инжиниринг</li>
-      <li>Устройство LLM и агентов</li>
-      <li>Процессы AI-разработки (AI SDLC)</li>
-      <li>Системный дизайн и тестирование</li>
-      <li>Live-промптинг</li>
-    </ul>
-
-    <h2>Как работаем с ИИ</h2>
-    <p>На сессии тебе доступен ИИ-инструмент (Claude Code или другая удобная для тебя LLM). Инструкция по настройке ниже, лучше настроить её до начала встречи.</p>
-    <p>Пользоваться ассистентом можно и нужно, это часть рабочего процесса.</p>
-
-    <h2>Настройка LLM для интервью</h2>
-    <div class="setup">
-      <p>Рекомендуемая среда разработки: VS Code + Claude Code Extension (но можешь использовать этот ключ для другой удобной для тебя LLM).</p>
-      <p>Твой ключ: его отдельно отправит рекрутер.</p>
-      <p>Настройка Claude в файле <span class="mono">~/.claude/settings.json</span> выглядит так:</p>
-      <div class="code">
-        <div class="code-head"><span class="mono">~/.claude/settings.json</span><button class="copy" id="copy-cross-product" type="button">Скопировать</button></div>
         <pre><code>{
   "env": {
     "ANTHROPIC_BASE_URL": "https://litellm.playrix.com",
